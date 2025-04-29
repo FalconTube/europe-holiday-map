@@ -15,3 +15,10 @@ class CodeAndHoliday {
     required this.days,
   });
 }
+
+class SelectedHolidayType {
+  bool useSchool = true;
+  bool usePublic = true;
+
+  SelectedHolidayType({this.useSchool = true, this.usePublic = true});
+}

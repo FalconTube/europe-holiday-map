@@ -6,6 +6,7 @@ import 'package:holiday_map/classes/entry.dart';
 import 'package:holiday_map/classes/internal.dart';
 import 'package:holiday_map/main.dart';
 import 'package:holiday_map/providers/all_countries_provider.dart';
+import 'package:holiday_map/providers/holiday_type_filter_provider.dart';
 import 'package:holiday_map/providers/rebuild_picker_provider.dart';
 import 'package:holiday_map/providers/selected_map_index_provider.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -66,9 +67,10 @@ class MyDatePickerState extends ConsumerState<MyDatePicker> {
           final out = findHolidaysForDate(startDate, endDate);
 
           // Update
-          await ref
-              .read(nutsDataProvider.notifier)
-              .updateMultipleIDs(out, numDays);
+          final chosenTypes = ref.read(selectedHolidayTypeProvider);
+          await ref.read(nutsDataProvider.notifier).updateMultipleIDs(
+              out, numDays,
+              selectedHolidayType: chosenTypes);
 
           // Check if a country is selected
           final selectedNuts = ref.read(selectedMapIndexProvider);

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:holiday_map/classes/entry.dart';
 import 'package:holiday_map/classes/internal.dart';
+import 'package:holiday_map/providers/holiday_type_filter_provider.dart';
 
 /// Every holiday has a number of days attached to it
 class MapCountryData {
@@ -57,8 +58,8 @@ class NutsDataProvider extends StateNotifier<MapCountryDataAndDays> {
     state = (MapCountryDataAndDays(data: [], numSelectedDays: 0));
   }
 
-  Future<void> updateMultipleIDs(
-      List<List<CodeAndHoliday>> entries, int days) async {
+  Future<void> updateMultipleIDs(List<List<CodeAndHoliday>> entries, int days,
+      {SelectedHolidayType? selectedHolidayType}) async {
     List<MapCountryData> data = [];
     for (final nutsEntry in entries) {
       List<Holiday> foundHolidays = [];
@@ -82,6 +83,46 @@ class NutsDataProvider extends StateNotifier<MapCountryDataAndDays> {
           days: foundDaysUnique,
           totalDays: totalDays));
     }
-    state = MapCountryDataAndDays(data: data, numSelectedDays: days);
+    MapCountryDataAndDays outData;
+    if (selectedHolidayType == null) {
+      outData = MapCountryDataAndDays(data: data, numSelectedDays: days);
+    } else {
+      final unfiltered =
+          MapCountryDataAndDays(data: data, numSelectedDays: days);
+      outData = _filterByType(unfiltered, selectedHolidayType);
+    }
+    state = outData;
+  }
+
+  MapCountryDataAndDays _filterByType(
+      MapCountryDataAndDays data, SelectedHolidayType types) {
+    List<MapCountryData> filteredData = [];
+    for (final entry in data.data) {
+      List<Holiday> filteredHolidays = [];
+      for (final hol in entry.holidays) {
+        final holidayType = hol.type;
+        if (types.useSchool == true && holidayType == "School") {
+          filteredHolidays.add(hol);
+        }
+        if (types.usePublic == true && holidayType == "Public") {
+          filteredHolidays.add(hol);
+        }
+      }
+      final newEntry = MapCountryData(
+          nuts: entry.nuts,
+          division: entry.division,
+          holidays: filteredHolidays,
+          days: entry.days,
+          totalDays: entry.totalDays);
+      filteredData.add(newEntry);
+    }
+
+    final newData = MapCountryDataAndDays(
+        data: filteredData, numSelectedDays: data.numSelectedDays);
+    return newData;
+  }
+
+  void applyFilterToState(SelectedHolidayType types) {
+    state = _filterByType(state, types);
   }
 }
