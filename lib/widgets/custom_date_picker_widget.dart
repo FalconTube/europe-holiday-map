@@ -68,6 +68,7 @@ class MyDatePickerState extends ConsumerState<MyDatePicker> {
 
           // Update
           final chosenTypes = ref.read(selectedHolidayTypeProvider);
+          print("Types: ${chosenTypes.useSchool}, ${chosenTypes.usePublic}");
           await ref.read(nutsDataProvider.notifier).updateMultipleIDs(
               out, numDays,
               selectedHolidayType: chosenTypes);

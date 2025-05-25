@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:holiday_map/classes/icon_holiday_mapping.dart';
+import 'package:holiday_map/classes/internal.dart';
 import 'package:holiday_map/main.dart';
 import 'package:holiday_map/providers/all_countries_provider.dart';
 import 'package:holiday_map/providers/brightness_provider.dart';
+import 'package:holiday_map/providers/holiday_type_filter_provider.dart';
 import 'package:holiday_map/providers/selected_map_index_provider.dart';
 import 'package:holiday_map/providers/rebuild_picker_provider.dart';
 import 'package:holiday_map/widgets/color_legend_widget.dart';
@@ -157,6 +159,7 @@ class AllCountriesWidget extends ConsumerWidget {
                               max: data.numSelectedDays + 1,
                             ),
                           ),
+                    Positioned(bottom: 50, right: 8, child: ChipRow()),
                     Positioned(
                       bottom: 8,
                       right: 8,
@@ -323,5 +326,58 @@ class BannerContent extends ConsumerWidget {
             children: [...holFormatted]),
       ],
     );
+  }
+}
+
+class ChipRow extends ConsumerWidget {
+  const ChipRow({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedHolidays = ref.watch(selectedHolidayTypeProvider);
+
+    return Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        spacing: 4,
+        children: [
+          FilterChip(
+            label: Text("Public"),
+            selected: selectedHolidays.usePublic,
+            onSelected: (bool selected) {
+              if (selected) {
+                ref.read(selectedHolidayTypeProvider.notifier).setPublic(true);
+                final currentTypes = ref.read(selectedHolidayTypeProvider);
+                ref
+                    .read(nutsDataProvider.notifier)
+                    .applyFilterToState(currentTypes);
+              } else {
+                ref.read(selectedHolidayTypeProvider.notifier).setPublic(false);
+                final currentTypes = ref.read(selectedHolidayTypeProvider);
+                ref
+                    .read(nutsDataProvider.notifier)
+                    .applyFilterToState(currentTypes);
+              }
+            },
+          ),
+          FilterChip(
+            label: Text("School"),
+            selected: selectedHolidays.useSchool,
+            onSelected: (bool selected) {
+              if (selected) {
+                ref.read(selectedHolidayTypeProvider.notifier).setSchool(true);
+                final currentTypes = ref.read(selectedHolidayTypeProvider);
+                ref
+                    .read(nutsDataProvider.notifier)
+                    .applyFilterToState(currentTypes);
+              } else {
+                ref.read(selectedHolidayTypeProvider.notifier).setSchool(false);
+                final currentTypes = ref.read(selectedHolidayTypeProvider);
+                ref
+                    .read(nutsDataProvider.notifier)
+                    .applyFilterToState(currentTypes);
+              }
+            },
+          )
+        ]);
   }
 }

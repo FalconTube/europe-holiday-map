@@ -14,7 +14,6 @@ import 'package:intl/date_symbol_data_local.dart';
 late List<AllStateHolidays> holdata;
 late List<BorderCountry> borderdat;
 late Map<String, dynamic> codesMap;
-
 // Load data at start
 Future<List<AllStateHolidays>> _loadHolData() async {
   final String response = await rootBundle.loadString("assets/data.json");
