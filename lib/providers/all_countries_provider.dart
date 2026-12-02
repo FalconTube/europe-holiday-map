@@ -28,11 +28,12 @@ class MapCountryDataAndDays {
 
 // Provider for consumption
 final selectedCountryDataProvider =
-    StateNotifierProvider<SelectedCountryDataProvider, MapCountryData?>(
-        (ref) => SelectedCountryDataProvider());
+    NotifierProvider<SelectedCountryDataProvider, MapCountryData?>(
+        SelectedCountryDataProvider.new);
 
-class SelectedCountryDataProvider extends StateNotifier<MapCountryData?> {
-  SelectedCountryDataProvider() : super(null);
+class SelectedCountryDataProvider extends Notifier<MapCountryData?> {
+  @override
+  MapCountryData? build() => null;
 
   Future<void> resetData() async {
     state = (null);
@@ -45,13 +46,14 @@ class SelectedCountryDataProvider extends StateNotifier<MapCountryData?> {
 
 // Provider for consumption
 final nutsDataProvider =
-    StateNotifierProvider<NutsDataProvider, MapCountryDataAndDays>(
-        (ref) => NutsDataProvider());
+    NotifierProvider<NutsDataProvider, MapCountryDataAndDays>(
+        NutsDataProvider.new);
 
 // State
-class NutsDataProvider extends StateNotifier<MapCountryDataAndDays> {
-  NutsDataProvider()
-      : super(MapCountryDataAndDays(data: [], numSelectedDays: 0));
+class NutsDataProvider extends Notifier<MapCountryDataAndDays> {
+  @override
+  MapCountryDataAndDays build() =>
+      MapCountryDataAndDays(data: [], numSelectedDays: 0);
 
   Future<void> resetData() async {
     state = (MapCountryDataAndDays(data: [], numSelectedDays: 0));

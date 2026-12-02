@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 
 final brightnessProvider =
-    StateNotifierProvider<BrightnessProvider, Brightness>(
-        (ref) => BrightnessProvider());
+    NotifierProvider<BrightnessProvider, Brightness>(BrightnessProvider.new);
 
 // State
-class BrightnessProvider extends StateNotifier<Brightness> {
-  BrightnessProvider() : super(Brightness.light);
+class BrightnessProvider extends Notifier<Brightness> {
+  @override
+  Brightness build() => Brightness.light;
 
   Future<void> switchBrightness() async {
     if (state == Brightness.light) {

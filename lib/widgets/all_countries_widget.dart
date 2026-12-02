@@ -37,12 +37,12 @@ class AllCountriesWidget extends ConsumerWidget {
           shapeDataField: 'CNTR_ID');
   final MapZoomPanBehavior zoomPanBehavior = MapZoomPanBehavior(
     zoomLevel: 2.5,
-    focalLatLng: const MapLatLng(50.935173, 6.953101),
     minZoomLevel: 2.5,
     maxZoomLevel: 45,
-    enableDoubleTapZooming: true,
-    enableMouseWheelZooming: true,
-  );
+  )
+    ..focalLatLng = const MapLatLng(50.935173, 6.953101)
+    ..enableDoubleTapZooming = true
+    ..enableMouseWheelZooming = true;
   // final cmap = Colormaps.seismic;
   final cmap = Colormaps.YlOrRd;
   bool isBannerShowing = false;
