@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final selectedMapIndexProvider =
-    StateNotifierProvider<SelectedMapNutsProvider, String?>(
-        (ref) => SelectedMapNutsProvider());
+    NotifierProvider<SelectedMapNutsProvider, String?>(
+        SelectedMapNutsProvider.new);
 
 // State
-class SelectedMapNutsProvider extends StateNotifier<String?> {
-  SelectedMapNutsProvider() : super(null);
+class SelectedMapNutsProvider extends Notifier<String?> {
+  @override
+  String? build() => null;
 
   Future<void> update(String code) async {
     state = code;

@@ -3,12 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 
 final selectedDatesProvider =
-    StateNotifierProvider<SelectedDatesProvider, DateTimeRange?>(
-        (ref) => SelectedDatesProvider());
+    NotifierProvider<SelectedDatesProvider, DateTimeRange?>(
+        SelectedDatesProvider.new);
 
 // State
-class SelectedDatesProvider extends StateNotifier<DateTimeRange?> {
-  SelectedDatesProvider() : super(null);
+class SelectedDatesProvider extends Notifier<DateTimeRange?> {
+  @override
+  DateTimeRange? build() => null;
 
   Future<void> update(DateTimeRange dates) async {
     state = dates;
