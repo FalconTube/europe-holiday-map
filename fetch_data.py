@@ -1,12 +1,13 @@
-from inspect import iscoroutine
-import sys
 import json
+import sys
+from dataclasses import asdict, dataclass
 from enum import StrEnum
-from dataclasses import dataclass, asdict
-from typing import Dict, Optional
-import requests
-from pprint import pprint, pformat
+from inspect import iscoroutine
 from pathlib import Path
+from pprint import pformat, pprint
+from typing import Dict, Optional
+
+import requests
 from icecream import ic
 
 
@@ -353,8 +354,8 @@ def get_holidays(
 ) -> list[Holiday]:
     params = {
         "countryIsoCode": country_iso,
-        "validFrom": "2025-01-01",
-        "validTo": "2027-01-01",
+        "validFrom": "2026-01-01",
+        "validTo": "2028-12-31",
     }
     # Only to params if given
     if subdivision_code is not None:
